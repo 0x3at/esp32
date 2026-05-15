@@ -1,24 +1,43 @@
 #include <Arduino.h>
 
-// Milestone 1 — blink the on-board WS2812 NeoPixel green.
-// Board: ESP32-S3-DevKitC-1 N16R8 (DORHEA clone of Espressif reference).
-// Single addressable RGB LED on GPIO48. WS2812 timing — must use neopixelWrite,
-// not digitalWrite.
-static constexpr uint8_t RGB_PIN = 48;
+// Milestone 2 — button toggles external LED.
+// LED:    GPIO2 -> 330R -> LED anode; cathode -> GND
+// Button: GPIO15 -> tactile switch -> GND, with INPUT_PULLUP (idle HIGH, pressed LOW)
+static constexpr uint8_t  LED_PIN     = 2;
+static constexpr uint8_t  BTN_PIN     = 15;
+static constexpr uint32_t DEBOUNCE_MS = 30;
+
+bool      led_state      = false;
+int       stable_btn     = HIGH;   // last *debounced* button state
+int       last_reading   = HIGH;   // last raw read of the pin
+uint32_t  last_change_ms = 0;
 
 void setup() {
   Serial.begin(115200);
   delay(200);
 
-  Serial.println("Milestone 1: blink on-board NeoPixel (GPIO48) green");
-  Serial.printf("Free heap:   %u bytes\n", ESP.getFreeHeap());
-  Serial.printf("PSRAM size:  %u bytes (expected ~8 MB = 8388608)\n", ESP.getPsramSize());
-  Serial.printf("Free PSRAM:  %u bytes\n", ESP.getFreePsram());
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BTN_PIN, INPUT_PULLUP);
+  digitalWrite(LED_PIN, LOW);
+
+  Serial.println("M2: press button to toggle LED (GPIO2 = LED, GPIO15 = button)");
 }
 
 void loop() {
-  neopixelWrite(RGB_PIN, 0, 64, 0);   // green, ~25% brightness
-  delay(500);
-  neopixelWrite(RGB_PIN, 0, 0, 0);    // off
-  delay(500);
+  int reading = digitalRead(BTN_PIN);
+
+  if (reading != last_reading) {
+    last_change_ms = millis();
+    last_reading   = reading;
+  }
+
+  // Reading has been stable for DEBOUNCE_MS and represents a new debounced state.
+  if ((millis() - last_change_ms) >= DEBOUNCE_MS && reading != stable_btn) {
+    stable_btn = reading;
+    if (stable_btn == LOW) {   // falling edge = press
+      led_state = !led_state;
+      digitalWrite(LED_PIN, led_state ? HIGH : LOW);
+      Serial.printf("Press -> LED %s\n", led_state ? "ON" : "OFF");
+    }
+  }
 }

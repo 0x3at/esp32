@@ -461,5 +461,68 @@
       "success": true,
       "message": "PIO Home launched"
     }
+  },
+  {
+    "id": "ccc3a395-7dc0-40bb-a255-0eba81d4cf62",
+    "commandDesc": "MCP Tool: build_project",
+    "timestamp": 1778885213866,
+    "status": "success",
+    "tasks": [
+      {
+        "taskId": "514be7bc-0d30-4afa-8d7c-6f1c06c38845",
+        "type": "build",
+        "status": "success",
+        "logPaths": [
+          "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/build/build-2026-05-15T22-46-53-869Z-26e163aa.log"
+        ],
+        "pid": 89130,
+        "commandDesc": "pio run ",
+        "exitCode": 0
+      }
+    ],
+    "mcpRequest": {
+      "projectDir": "/Users/er309550/repos/esp32"
+    },
+    "mcpToolName": "build_project",
+    "mcpResponse": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"success\": true,\n  \"cacheHit\": false,\n  \"environment\": \"default\",\n  \"structuredErrors\": [],\n  \"nextSteps\": [\n    \"Build succeeded. Call upload_firmware (preferred over `pio run --target upload`) to flash the device.\",\n    \"Optionally call start_monitor to capture serial output, then query_logs to inspect it.\"\n  ],\n  \"ramUsageBytes\": 18860,\n  \"flashUsageBytes\": 264733\n}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "0a7f84e8-f01e-4111-898d-0139ac95b561",
+    "commandDesc": "MCP Tool: build_project",
+    "timestamp": 1778885367860,
+    "status": "success",
+    "tasks": [
+      {
+        "taskId": "d1e93a84-4524-4229-8d57-c9294f932cd2",
+        "type": "build",
+        "status": "success",
+        "logPaths": [
+          "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/build/build-2026-05-15T22-49-27-864Z-969e9d8e.log"
+        ],
+        "pid": 90537,
+        "commandDesc": "pio run --environment wokwi",
+        "exitCode": 0
+      }
+    ],
+    "mcpRequest": {
+      "projectDir": "/Users/er309550/repos/esp32",
+      "environment": "wokwi"
+    },
+    "mcpToolName": "build_project",
+    "mcpResponse": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"success\": true,\n  \"cacheHit\": false,\n  \"environment\": \"wokwi\",\n  \"structuredErrors\": [],\n  \"nextSteps\": [\n    \"Build succeeded. Call upload_firmware (preferred over `pio run --target upload`) to flash the device.\",\n    \"Optionally call start_monitor to capture serial output, then query_logs to inspect it.\"\n  ],\n  \"ramUsageBytes\": 18888,\n  \"flashUsageBytes\": 276269,\n  \"firmwarePath\": \"/Users/er309550/repos/esp32/.pio/build/wokwi/firmware.bin\"\n}"
+        }
+      ]
+    }
   }
 ]
