@@ -1,54 +1,81 @@
 #include <Arduino.h>
+#include <driver/i2s_std.h>
 
-// Milestone 3 — KY-036 toggles external LED + reports A0 "intensity".
+// Milestone 5 — INMP441 I2S microphone, raw sample stats.
 //
-// External LED (from M2):  GPIO2 -> 330R -> LED anode; cathode -> GND
-// KY-036 D0 (digital):     GPIO7  (rising edge = touch detected)
-// KY-036 A0 (analog):      GPIO1  (ADC1_CH0, 0..4095 over 0..3.3V)
+// INMP441 wiring (project default):
+//   VDD  -> 3V3
+//   GND  -> GND
+//   L/R  -> GND   (left channel)
+//   SCK  -> GPIO4 (BCLK)
+//   WS   -> GPIO5 (LRCLK)
+//   SD   -> GPIO6 (data in)
 //
-// In Wokwi: a pushbutton stands in for D0, a potentiometer for A0.
-// The firmware is identical for real KY-036 hardware.
-static constexpr uint8_t  LED_PIN     = 2;
-static constexpr uint8_t  KY036_D0    = 7;
-static constexpr uint8_t  KY036_A0    = 1;
-static constexpr uint32_t DEBOUNCE_MS = 50;
-static constexpr uint32_t REPORT_MS   = 250;   // analog reporting cadence
+// Reads 16-bit mono samples at 16 kHz and prints min/max/range/avg-abs.
+// Uses the IDF v5 std I2S driver directly because this platform's bundled
+// Arduino-ESP32 ships only the legacy I2S library, not the v3 ESP_I2S class.
+// (Functionally equivalent — same I2S peripheral, same wiring.)
+static constexpr gpio_num_t  I2S_BCLK     = GPIO_NUM_4;
+static constexpr gpio_num_t  I2S_WS       = GPIO_NUM_5;
+static constexpr gpio_num_t  I2S_DIN      = GPIO_NUM_6;
+static constexpr uint32_t    SAMPLE_RATE  = 16000;
+static constexpr size_t      WINDOW       = 1000;
 
-bool      led_state      = false;
-int       last_reading   = LOW;
-uint32_t  last_edge_ms   = 0;
-uint32_t  last_report_ms = 0;
+static i2s_chan_handle_t rx_chan = nullptr;
 
 void setup() {
   Serial.begin(115200);
-  delay(200);
+  delay(500);
 
-  pinMode(LED_PIN, OUTPUT);
-  pinMode(KY036_D0, INPUT_PULLDOWN);   // ensure unambiguous LOW idle in sim; harmless on real KY-036 (it drives the line actively)
-  digitalWrite(LED_PIN, LOW);
+  i2s_chan_config_t chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_MASTER);
+  if (i2s_new_channel(&chan_cfg, nullptr, &rx_chan) != ESP_OK) {
+    Serial.println("i2s_new_channel failed");
+    while (1) delay(1000);
+  }
 
-  analogReadResolution(12);   // explicit: 0..4095 over 0..3.3V
+  i2s_std_config_t std_cfg = {
+    .clk_cfg  = I2S_STD_CLK_DEFAULT_CONFIG(SAMPLE_RATE),
+    .slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO),
+    .gpio_cfg = {
+      .mclk = I2S_GPIO_UNUSED,
+      .bclk = I2S_BCLK,
+      .ws   = I2S_WS,
+      .dout = I2S_GPIO_UNUSED,
+      .din  = I2S_DIN,
+      .invert_flags = { .mclk_inv = false, .bclk_inv = false, .ws_inv = false },
+    },
+  };
+  if (i2s_channel_init_std_mode(rx_chan, &std_cfg) != ESP_OK) {
+    Serial.println("i2s_channel_init_std_mode failed");
+    while (1) delay(1000);
+  }
+  if (i2s_channel_enable(rx_chan) != ESP_OK) {
+    Serial.println("i2s_channel_enable failed");
+    while (1) delay(1000);
+  }
 
-  Serial.println("M3: KY-036 D0 toggles LED; A0 reports intensity");
+  Serial.println("M5: INMP441 ready, 16kHz mono, stats every 1000 samples");
 }
 
 void loop() {
-  // --- digital: debounced rising-edge toggle ---
-  int reading = digitalRead(KY036_D0);
-  if (reading != last_reading && (millis() - last_edge_ms) > DEBOUNCE_MS) {
-    last_edge_ms = millis();
-    if (reading == HIGH) {                   // rising edge = "touch"
-      led_state = !led_state;
-      digitalWrite(LED_PIN, led_state ? HIGH : LOW);
-      Serial.printf("D0 rising -> LED %s\n", led_state ? "ON" : "OFF");
-    }
-    last_reading = reading;
+  int16_t buf[WINDOW];
+  size_t  bytes_read = 0;
+  if (i2s_channel_read(rx_chan, buf, sizeof(buf), &bytes_read, pdMS_TO_TICKS(200)) != ESP_OK) {
+    Serial.println("i2s_channel_read timeout");
+    return;
   }
+  size_t n = bytes_read / sizeof(int16_t);
+  if (n == 0) return;
 
-  // --- analog: periodic A0 readout ---
-  if (millis() - last_report_ms >= REPORT_MS) {
-    last_report_ms = millis();
-    int raw = analogRead(KY036_A0);
-    Serial.printf("A0 raw=%4d  (~%.2f V)\n", raw, (raw / 4095.0f) * 3.3f);
+  int16_t mn = INT16_MAX;
+  int16_t mx = INT16_MIN;
+  int32_t sum_abs = 0;
+  for (size_t i = 0; i < n; ++i) {
+    int16_t s = buf[i];
+    if (s < mn) mn = s;
+    if (s > mx) mx = s;
+    sum_abs += abs(s);
   }
+  Serial.printf("min=%6d  max=%6d  range=%6d  avg|s|=%5ld  (n=%u)\n",
+                mn, mx, mx - mn, (long)(sum_abs / (long)n), (unsigned)n);
 }
