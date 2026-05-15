@@ -1,0 +1,14 @@
+{"timestamp":1778883211435,"toolName":"get_project_context","args":{"projectDir":"/Users/er309550/repos/esp32"},"success":false,"status":"running","activityId":"693036d3-14c0-4db8-b4d3-f889f5e4d2ad"}
+{"timestamp":1778883212236,"toolName":"get_project_context","args":{"projectDir":"/Users/er309550/repos/esp32"},"success":true,"status":"success","activityId":"693036d3-14c0-4db8-b4d3-f889f5e4d2ad"}
+{"timestamp":1778883553424,"toolName":"build_project","args":{"projectDir":"/Users/er309550/repos/esp32"},"success":false,"status":"running","activityId":"5d134d9c-0f3b-4452-9675-a43ce462bbcb"}
+{"timestamp":1778883560476,"toolName":"build_project","args":{"projectDir":"/Users/er309550/repos/esp32"},"success":true,"status":"success","activityId":"5d134d9c-0f3b-4452-9675-a43ce462bbcb"}
+{"timestamp":1778883579494,"toolName":"upload_firmware","args":{"projectDir":"/Users/er309550/repos/esp32","port":"/dev/cu.usbmodem1234561"},"success":false,"status":"running","activityId":"d10a2922-995a-4928-a57e-62db5cd32a08"}
+{"timestamp":1778883602976,"toolName":"upload_firmware","args":{"projectDir":"/Users/er309550/repos/esp32","port":"/dev/cu.usbmodem1234561"},"success":true,"status":"success","activityId":"d10a2922-995a-4928-a57e-62db5cd32a08"}
+{"timestamp":1778883656428,"toolName":"upload_firmware","args":{"projectDir":"/Users/er309550/repos/esp32","port":"/dev/cu.usbmodem1234561"},"success":false,"status":"running","activityId":"1f57e291-4bb4-437e-baf2-c9f94a9893bb"}
+{"timestamp":1778883661162,"toolName":"upload_firmware","args":{"projectDir":"/Users/er309550/repos/esp32","port":"/dev/cu.usbmodem1234561"},"success":true,"status":"success","activityId":"1f57e291-4bb4-437e-baf2-c9f94a9893bb"}
+{"timestamp":1778883736653,"toolName":"list_devices","args":{},"success":false,"status":"running","activityId":"ce21dc6d-db59-45e1-944f-3d67033bb64b"}
+{"timestamp":1778883737426,"toolName":"list_devices","args":{},"success":true,"status":"success","activityId":"ce21dc6d-db59-45e1-944f-3d67033bb64b"}
+{"timestamp":1778884471380,"toolName":"build_project","args":{"projectDir":"/Users/er309550/repos/esp32"},"success":false,"status":"running","activityId":"e2037219-bab2-4b00-b3d1-5d7c2cd44f71"}
+{"timestamp":1778884473358,"toolName":"build_project","args":{"projectDir":"/Users/er309550/repos/esp32"},"success":true,"status":"success","activityId":"e2037219-bab2-4b00-b3d1-5d7c2cd44f71"}
+{"timestamp":1778884482120,"toolName":"upload_firmware","args":{"projectDir":"/Users/er309550/repos/esp32","port":"/dev/cu.usbmodem21101"},"success":false,"status":"running","activityId":"05c4e0d5-3676-46ef-a432-9dfdaa7592ac"}
+{"timestamp":1778884486819,"toolName":"upload_firmware","args":{"projectDir":"/Users/er309550/repos/esp32","port":"/dev/cu.usbmodem21101"},"success":true,"status":"success","activityId":"05c4e0d5-3676-46ef-a432-9dfdaa7592ac"}

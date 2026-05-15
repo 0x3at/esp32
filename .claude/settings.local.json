@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(board-esp32s3-edgehax-s3pro)",
+      "mcp__platformio__build_project",
+      "mcp__platformio__upload_firmware",
+      "mcp__serial__arduino_serial_open",
+      "mcp__platformio__list_devices"
+    ]
+  }
+}
