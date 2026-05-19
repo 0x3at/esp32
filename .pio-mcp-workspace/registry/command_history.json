@@ -1,175 +1,5 @@
 [
   {
-    "id": "5d134d9c-0f3b-4452-9675-a43ce462bbcb",
-    "commandDesc": "MCP Tool: build_project",
-    "timestamp": 1778883553424,
-    "status": "success",
-    "tasks": [
-      {
-        "taskId": "42e9c3a9-4a2f-47a8-bf32-5c85767a7391",
-        "type": "build",
-        "status": "success",
-        "logPaths": [
-          "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/build/build-2026-05-15T22-19-13-427Z-ee705a07.log"
-        ],
-        "pid": 80171,
-        "commandDesc": "pio run ",
-        "exitCode": 0
-      }
-    ],
-    "mcpRequest": {
-      "projectDir": "/Users/er309550/repos/esp32"
-    },
-    "mcpToolName": "build_project",
-    "mcpResponse": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\n  \"success\": true,\n  \"cacheHit\": false,\n  \"environment\": \"default\",\n  \"structuredErrors\": [],\n  \"nextSteps\": [\n    \"Build succeeded. Call upload_firmware (preferred over `pio run --target upload`) to flash the device.\",\n    \"Optionally call start_monitor to capture serial output, then query_logs to inspect it.\"\n  ],\n  \"ramUsageBytes\": 18852,\n  \"flashUsageBytes\": 265761\n}"
-        }
-      ]
-    }
-  },
-  {
-    "id": "d10a2922-995a-4928-a57e-62db5cd32a08",
-    "commandDesc": "MCP Tool: upload_firmware",
-    "timestamp": 1778883579494,
-    "status": "success",
-    "tasks": [
-      {
-        "taskId": "55eb4e6a-0553-4119-b4ff-d7a2988bd102",
-        "type": "device",
-        "status": "success",
-        "commandDesc": "pio device list --json-output",
-        "exitCode": 0
-      },
-      {
-        "taskId": "21a586e6-aefc-4ddf-9aa6-0d1cb745266a",
-        "type": "upload",
-        "status": "error",
-        "logPaths": [
-          "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/upload/upload-2026-05-15T22-19-40-282Z-f14ef41e.log"
-        ],
-        "pid": 80513,
-        "commandDesc": "pio run --target upload",
-        "exitCode": 1,
-        "error": "Tool Manager: Error: Please read https://bit.ly/package-manager-ioerror"
-      }
-    ],
-    "mcpRequest": {
-      "projectDir": "/Users/er309550/repos/esp32",
-      "port": "/dev/cu.usbmodem1234561"
-    },
-    "mcpToolName": "upload_firmware",
-    "error": "Tool Manager: Error: Please read https://bit.ly/package-manager-ioerror",
-    "mcpResponse": {
-      "truncated": true,
-      "message": "Response truncated to save ledger space",
-      "preview": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"success\\\": false,\\n  \\\"port\\\": \\\"/dev/cu.usbmodem1234561\\\",\\n  \\\"output\\\": \\\"Processing edgehax-s3pro (platform: espressif32; board: esp32-s3-devkitc-1; framework: arduino)\\\\n--------------------------------------------------------------------------------\\\\nTool Manager: Installing platformio/tool-mkspiffs @ ~2.230.0\\\\nTool Manager: Error: Please read https://bit.ly/package-manager-ioerror\\\\nTool Manager: Warning! Package Mirror: HTTPSConnectionPool(host='usc1.contabostorage.com', port=443): Max retries exceeded with url: /250040e607e8431abaff8727621872f9:pioregmirrorus/tools/1d/20/2c581e2e5264e03f5a5de6b6cb64453ed9ed3dc8f402c99230498125b9f6/tool-mkspiffs-darwin_x86_64-2.230.0.tar.gz (Caused by SSLError(SSLError(1, '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:1081)')))\\\\nTool Manager: Looking for another mirror...\\\\nDownloading 0% 10% 20% 30%\\\\nUnpacking 0% 10% 20% 30% 40%\\\\nTool Manager: tool-mkspiffs@2.230.0 has been installed!\\\\... [TRUNCATED]"
-    }
-  },
-  {
-    "id": "8401b696-5402-424d-aeff-1dcb21da63c9",
-    "commandDesc": "Dashboard Action",
-    "timestamp": 1778883613971,
-    "status": "terminated",
-    "tasks": [
-      {
-        "taskId": "0906075f-3f1d-450e-a32a-021c45f871eb",
-        "type": "device",
-        "status": "success",
-        "commandDesc": "pio device list --json-output",
-        "exitCode": 0
-      },
-      {
-        "taskId": "cbf1a80e-7108-453f-8778-c37bb787166a",
-        "type": "monitor",
-        "status": "terminated",
-        "port": "/dev/cu.usbmodem1234561",
-        "pid": 80699,
-        "commandDesc": "pio device monitor --port /dev/cu.usbmodem1234561 --quiet --raw --baud 115200",
-        "logPaths": [
-          "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/monitor/monitor-2026-05-15T22-20-14-771Z-3b7ad015.log"
-        ]
-      }
-    ],
-    "mcpRequest": {
-      "port": "/dev/cu.usbmodem1234561",
-      "projectDir": "/Users/er309550/repos/esp32"
-    },
-    "mcpToolName": "start_monitor",
-    "source": "dashboard",
-    "mcpResponse": {
-      "success": true,
-      "port": "/dev/cu.usbmodem1234561",
-      "logFile": "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/monitor/monitor-2026-05-15T22-20-14-771Z-3b7ad015.log"
-    }
-  },
-  {
-    "id": "1f57e291-4bb4-437e-baf2-c9f94a9893bb",
-    "commandDesc": "MCP Tool: upload_firmware",
-    "timestamp": 1778883656428,
-    "status": "success",
-    "tasks": [
-      {
-        "taskId": "e67ef6a0-03e3-4731-a0df-bde688992f58",
-        "type": "device",
-        "status": "success",
-        "commandDesc": "pio device list --json-output",
-        "exitCode": 0
-      },
-      {
-        "taskId": "f09f440f-e095-45dd-b4b7-160f1fa23080",
-        "type": "upload",
-        "status": "success",
-        "logPaths": [
-          "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/upload/upload-2026-05-15T22-20-57-260Z-ca63b05f.log"
-        ],
-        "pid": 81042,
-        "commandDesc": "pio run --target upload",
-        "exitCode": 0
-      }
-    ],
-    "mcpRequest": {
-      "projectDir": "/Users/er309550/repos/esp32",
-      "port": "/dev/cu.usbmodem1234561"
-    },
-    "mcpToolName": "upload_firmware",
-    "mcpResponse": {
-      "content": [
-        {
-          "type": "text",
-          "text": "{\n  \"success\": true,\n  \"port\": \"/dev/cu.usbmodem1234561\"\n}"
-        }
-      ]
-    }
-  },
-  {
-    "id": "ce21dc6d-db59-45e1-944f-3d67033bb64b",
-    "commandDesc": "MCP Tool: list_devices",
-    "timestamp": 1778883736654,
-    "status": "success",
-    "tasks": [
-      {
-        "taskId": "6e136495-fffb-446e-ae7f-c79974b35832",
-        "type": "device",
-        "status": "success",
-        "commandDesc": "pio device list --json-output",
-        "exitCode": 0
-      }
-    ],
-    "mcpRequest": {},
-    "mcpToolName": "list_devices",
-    "mcpResponse": {
-      "content": [
-        {
-          "type": "text",
-          "text": "[\n  {\n    \"port\": \"/dev/cu.debug-console\",\n    \"description\": \"n/a\",\n    \"hwid\": \"n/a\"\n  },\n  {\n    \"port\": \"/dev/cu.Bluetooth-Incoming-Port\",\n    \"description\": \"n/a\",\n    \"hwid\": \"n/a\"\n  },\n  {\n    \"port\": \"/dev/cu.HEYDAYEARBUD10\",\n    \"description\": \"n/a\",\n    \"hwid\": \"n/a\"\n  },\n  {\n    \"port\": \"/dev/cu.usbmodem21101\",\n    \"description\": \"USB JTAG/serial debug unit\",\n    \"hwid\": \"USB VID:PID=303A:1001 SER=1C:DB:D4:46:1F:F0 LOCATION=2-1.1\"\n  }\n]"
-        }
-      ]
-    }
-  },
-  {
     "id": "827426dd-6cf7-4197-b8e7-a93a5167e22b",
     "commandDesc": "Dashboard Action",
     "timestamp": 1778883744066,
@@ -907,6 +737,153 @@
         {
           "type": "text",
           "text": "{\n  \"success\": true,\n  \"cacheHit\": true,\n  \"environment\": \"wokwi\",\n  \"structuredErrors\": [],\n  \"nextSteps\": [\n    \"Build succeeded. Call upload_firmware (preferred over `pio run --target upload`) to flash the device.\",\n    \"Optionally call start_monitor to capture serial output, then query_logs to inspect it.\",\n    \"Build was served from MCP content-hash cache (no compilation work performed). Call `clean_project` or edit source files to force a rebuild.\"\n  ],\n  \"ramUsageBytes\": 20660,\n  \"flashUsageBytes\": 328454,\n  \"firmwarePath\": \"/Users/er309550/repos/esp32/.pio/build/wokwi/firmware.bin\"\n}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "39796c55-aa1f-4d00-b0e7-1155d9cf3d21",
+    "commandDesc": "MCP Tool: build_project",
+    "timestamp": 1779225874829,
+    "status": "success",
+    "tasks": [
+      {
+        "taskId": "13d81e24-8f93-4166-8f73-ec4725e31ae2",
+        "type": "build",
+        "status": "success",
+        "logPaths": [
+          "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/build/build-2026-05-19T21-24-34-834Z-6444930b.log"
+        ],
+        "pid": 96157,
+        "commandDesc": "pio run --environment wokwi",
+        "exitCode": 0
+      }
+    ],
+    "mcpRequest": {
+      "projectDir": "/Users/er309550/repos/esp32",
+      "environment": "wokwi"
+    },
+    "mcpToolName": "build_project",
+    "mcpResponse": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"success\": true,\n  \"cacheHit\": false,\n  \"environment\": \"wokwi\",\n  \"structuredErrors\": [],\n  \"nextSteps\": [\n    \"Build succeeded. Call upload_firmware (preferred over `pio run --target upload`) to flash the device.\",\n    \"Optionally call start_monitor to capture serial output, then query_logs to inspect it.\"\n  ],\n  \"ramUsageBytes\": 19856,\n  \"flashUsageBytes\": 304638,\n  \"firmwarePath\": \"/Users/er309550/repos/esp32/.pio/build/wokwi/firmware.bin\"\n}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "09a76de6-1fac-4f1d-9eaf-010ca45e341e",
+    "commandDesc": "MCP Tool: build_project",
+    "timestamp": 1779225940940,
+    "status": "success",
+    "tasks": [],
+    "mcpRequest": {
+      "projectDir": "/Users/er309550/repos/esp32",
+      "environment": "wokwi"
+    },
+    "mcpToolName": "build_project",
+    "mcpResponse": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"success\": true,\n  \"cacheHit\": true,\n  \"environment\": \"wokwi\",\n  \"structuredErrors\": [],\n  \"nextSteps\": [\n    \"Build succeeded. Call upload_firmware (preferred over `pio run --target upload`) to flash the device.\",\n    \"Optionally call start_monitor to capture serial output, then query_logs to inspect it.\",\n    \"Build was served from MCP content-hash cache (no compilation work performed). Call `clean_project` or edit source files to force a rebuild.\"\n  ],\n  \"ramUsageBytes\": 19856,\n  \"flashUsageBytes\": 304638,\n  \"firmwarePath\": \"/Users/er309550/repos/esp32/.pio/build/wokwi/firmware.bin\"\n}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "16feaa1e-5fcb-44db-8415-56198c7ad87b",
+    "commandDesc": "MCP Tool: clean_project",
+    "timestamp": 1779225961224,
+    "status": "success",
+    "tasks": [
+      {
+        "taskId": "61ed4516-14a9-4038-b69e-e4af2b7def4c",
+        "type": "build",
+        "status": "success",
+        "logPaths": [
+          "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/build/build-2026-05-19T21-26-01-228Z-48a85bb7.log"
+        ],
+        "pid": 97723,
+        "commandDesc": "pio run --target clean",
+        "exitCode": 0
+      }
+    ],
+    "mcpRequest": {
+      "projectDir": "/Users/er309550/repos/esp32"
+    },
+    "mcpToolName": "clean_project",
+    "mcpResponse": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"success\": true,\n  \"message\": \"Successfully cleaned build artifacts\"\n}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "7794e674-4810-4ac5-a704-81efb987003c",
+    "commandDesc": "MCP Tool: build_project",
+    "timestamp": 1779225966134,
+    "status": "success",
+    "tasks": [
+      {
+        "taskId": "a75d3b06-efb9-43bb-896e-63c8a55c4ed0",
+        "type": "build",
+        "status": "success",
+        "logPaths": [
+          "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/build/build-2026-05-19T21-26-06-136Z-45d7c92f.log"
+        ],
+        "pid": 97878,
+        "commandDesc": "pio run --environment wokwi",
+        "exitCode": 0
+      }
+    ],
+    "mcpRequest": {
+      "projectDir": "/Users/er309550/repos/esp32",
+      "environment": "wokwi"
+    },
+    "mcpToolName": "build_project",
+    "mcpResponse": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"success\": true,\n  \"cacheHit\": false,\n  \"environment\": \"wokwi\",\n  \"structuredErrors\": [],\n  \"nextSteps\": [\n    \"Build succeeded. Call upload_firmware (preferred over `pio run --target upload`) to flash the device.\",\n    \"Optionally call start_monitor to capture serial output, then query_logs to inspect it.\"\n  ],\n  \"ramUsageBytes\": 19856,\n  \"flashUsageBytes\": 304638,\n  \"firmwarePath\": \"/Users/er309550/repos/esp32/.pio/build/wokwi/firmware.bin\"\n}"
+        }
+      ]
+    }
+  },
+  {
+    "id": "7b05dc20-49fd-4932-a440-5d561193bf1a",
+    "commandDesc": "MCP Tool: build_project",
+    "timestamp": 1779226188121,
+    "status": "success",
+    "tasks": [
+      {
+        "taskId": "55bebf47-13f9-4d07-a2cf-665e08a1c264",
+        "type": "build",
+        "status": "success",
+        "logPaths": [
+          "/Users/er309550/repos/esp32/.pio-mcp-workspace/logs/build/build-2026-05-19T21-29-48-130Z-f9e11815.log"
+        ],
+        "pid": 322,
+        "commandDesc": "pio run --environment wokwi",
+        "exitCode": 0
+      }
+    ],
+    "mcpRequest": {
+      "projectDir": "/Users/er309550/repos/esp32",
+      "environment": "wokwi"
+    },
+    "mcpToolName": "build_project",
+    "mcpResponse": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"success\": true,\n  \"cacheHit\": false,\n  \"environment\": \"wokwi\",\n  \"structuredErrors\": [],\n  \"nextSteps\": [\n    \"Build succeeded. Call upload_firmware (preferred over `pio run --target upload`) to flash the device.\",\n    \"Optionally call start_monitor to capture serial output, then query_logs to inspect it.\"\n  ],\n  \"ramUsageBytes\": 20692,\n  \"flashUsageBytes\": 341766,\n  \"firmwarePath\": \"/Users/er309550/repos/esp32/.pio/build/wokwi/firmware.bin\"\n}"
         }
       ]
     }
