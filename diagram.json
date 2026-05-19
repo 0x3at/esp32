@@ -3,11 +3,11 @@
   "author": "M5 — INMP441 I2S microphone raw sample stats",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-s3-devkitc-1",    "id": "esp",  "top": 0,    "left": 0,   "attrs": {} },
-    { "type": "wokwi-microphone-inmp441",    "id": "mic1", "top": -60,  "left": 220, "attrs": {} }
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp",  "top": 0,    "left": 0,   "attrs": {} },
+    { "type": "board-inmp441-microphone", "id": "mic1", "top": -60,  "left": 220, "attrs": {} }
   ],
   "connections": [
-    [ "mic1:VDD", "esp:3V3",   "red",    [] ],
+    [ "mic1:VDD", "esp:3V3.1", "red",    [] ],
     [ "mic1:GND", "esp:GND.1", "black",  [] ],
     [ "mic1:L/R", "esp:GND.2", "black",  [] ],
     [ "mic1:SCK", "esp:4",     "yellow", [] ],

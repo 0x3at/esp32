@@ -5,7 +5,12 @@
       "mcp__platformio__build_project",
       "mcp__platformio__upload_firmware",
       "mcp__serial__arduino_serial_open",
-      "mcp__platformio__list_devices"
+      "mcp__platformio__list_devices",
+      "Bash(wokwi-cli --version)",
+      "Bash(npx --no wokwi-cli --version)",
+      "Bash(wokwi-cli --help)",
+      "Bash(wokwi-cli --timeout 8000 --serial-log-file /tmp/wokwi-m5.log --expect-text \"INMP441 ready\" .)",
+      "Bash(wokwi-cli --timeout 10000 --serial-log-file /tmp/wokwi-m5.log --expect-text \"INMP441 ready\" .)"
     ]
   }
 }
